@@ -1,0 +1,59 @@
+﻿@page "/products"
+@using WarehouseManager.Shared
+@using WarehouseManager.Server.Services
+@inject ProductService ProductService
+
+<h3>Lista produktów</h3>
+
+@if (products.Count == 0)
+{
+    <p><i>Brak produktów w magazynie</i></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nazwa</th>
+                <th>Lokalizacja</th>
+                <th>Ilość</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in products)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td>@p.Location</td>
+                    <td>@p.Quantity</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h4>Dodaj nowy produkt</h4>
+
+<input placeholder="Nazwa" @bind="newProduct.Name" />
+<input placeholder="Lokalizacja" @bind="newProduct.Location" />
+<input type = number placeholder="Ilość" @bind="newProduct.Quantity" />
+
+<button class="btn btn-primary" @onclick="AddProduct">
+    Dodaj
+</button>
+
+@code {
+    Product newProduct = new();
+
+
+    void AddProduct()
+    {
+        ProductService.AddProduct(newProduct);
+        newProduct = new Product();
+    }
+
+    List<Product> products => ProductService.GetProducts();
+
+}

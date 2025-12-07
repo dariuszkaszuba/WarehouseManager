@@ -1,0 +1,105 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\projects\\WarehouseManager\\WarehouseManager\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|d:\\projects\\warehousemanager\\warehousemanager\\warehousemanager\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|solutionrelative:warehousemanager\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|d:\\projects\\warehousemanager\\warehousemanager\\warehousemanager\\pages\\products.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|solutionrelative:warehousemanager\\pages\\products.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|d:\\projects\\warehousemanager\\warehousemanager\\warehousemanager\\shared\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|solutionrelative:warehousemanager\\shared\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|d:\\projects\\warehousemanager\\warehousemanager\\warehousemanager\\server\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|solutionrelative:warehousemanager\\server\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|d:\\projects\\warehousemanager\\warehousemanager\\warehousemanager\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{ADC88C6E-23D2-4376-80DB-38A62F1DC68F}|WarehouseManager\\WarehouseManager.csproj|solutionrelative:warehousemanager\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Program.cs",
+              "RelativeDocumentMoniker": "WarehouseManager\\Program.cs",
+              "ToolTip": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Program.cs*",
+              "RelativeToolTip": "WarehouseManager\\Program.cs*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T18:44:39.418Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Products.razor",
+              "DocumentMoniker": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Pages\\Products.razor",
+              "RelativeDocumentMoniker": "WarehouseManager\\Pages\\Products.razor",
+              "ToolTip": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Pages\\Products.razor",
+              "RelativeToolTip": "WarehouseManager\\Pages\\Products.razor",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-07T17:58:56.466Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "WarehouseManager\\Layout\\NavMenu.razor",
+              "ToolTip": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "WarehouseManager\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABoAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-07T17:55:33.923Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ProductService.cs",
+              "DocumentMoniker": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Server\\Services\\ProductService.cs",
+              "RelativeDocumentMoniker": "WarehouseManager\\Server\\Services\\ProductService.cs",
+              "ToolTip": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Server\\Services\\ProductService.cs",
+              "RelativeToolTip": "WarehouseManager\\Server\\Services\\ProductService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T17:43:49.486Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Shared\\Product.cs",
+              "RelativeDocumentMoniker": "WarehouseManager\\Shared\\Product.cs",
+              "ToolTip": "D:\\projects\\WarehouseManager\\WarehouseManager\\WarehouseManager\\Shared\\Product.cs",
+              "RelativeToolTip": "WarehouseManager\\Shared\\Product.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-07T17:40:53.236Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

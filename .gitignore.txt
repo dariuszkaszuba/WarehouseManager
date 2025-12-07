@@ -1,0 +1,50 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+
+# Rider
+.idea/
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# Npm / Node
+node_modules/
+
+# Visual Studio Code
+.vscode/
+
+# Logs
+*.log
+
+# Others
+*.tmp
+*.cache
+*.pdb
+*.exe
+*.dll
+*.db
+*.sdf
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+*.nuget.props
+*.nuget.targets
+
+# Azure DevOps / VS
+TestResults/
+*.vsix
