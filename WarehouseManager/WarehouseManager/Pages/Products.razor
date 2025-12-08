@@ -16,6 +16,15 @@
     }
 </select>
 
+<select @bind= "sortBy">
+    <option value="Id">Domyslne (ID)</option>
+    <option value="Name">Nazwa</option>
+    <option value="Quantity">Ilosc</option>
+    <option value="Location">Lokalizacja</option>
+</select>
+
+<button @onclick="ToggleSortDirection">@(sortDescending ? "Malejaco" : "Rosnąco")</button>
+
 @if (FilteredProducts().Any() == false)
 {
     <p><i>Brak produktów w magazynie</i></p>
@@ -103,6 +112,9 @@ else
 
     List<Product> products => ProductService.GetProducts();
 
+    string sortBy = "Id";
+    bool sortDescending = false;
+
     IEnumerable<Product> FilteredProducts()
     {
         var q = products.AsEnumerable();
@@ -112,6 +124,14 @@ else
 
         if (!string.IsNullOrWhiteSpace(selectedLocation))
             q = q.Where(p => string.Equals(p.Location, selectedLocation, StringComparison.OrdinalIgnoreCase));
+
+        q = sortBy switch
+        {
+            "Name" => sortDescending ? q.OrderByDescending(p => p.Name) : q.OrderBy(p => p.Name),
+            "Quantity" => sortDescending ? q.OrderByDescending(p => p.Quantity) : q.OrderBy(p => p.Quantity),
+            "Location" => sortDescending ? q.OrderByDescending(p => p.Location) : q.OrderBy(p => p.Location),
+            _ => sortDescending ? q.OrderByDescending(p => p.Id) : q.OrderBy(p => p.Id)
+        };
 
         return q;
 
@@ -124,6 +144,11 @@ else
             .Where(l => !string.IsNullOrWhiteSpace(l))
             .Distinct()
             .OrderBy(l => l);
+    }
+
+    void ToggleSortDirection()
+    {
+        sortDescending = !sortDescending;
     }
 
     void AddProduct()
