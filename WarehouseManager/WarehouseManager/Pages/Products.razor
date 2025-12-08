@@ -25,9 +25,48 @@ else
             {
                 <tr>
                     <td>@p.Id</td>
-                    <td>@p.Name</td>
-                    <td>@p.Location</td>
-                    <td>@p.Quantity</td>
+                    <td>
+                        @if (editProduct?.Id == p.Id)
+                        {
+                            <input @bind="editProduct.Name" />
+                        }
+                        else
+                        {
+                            @p.Name
+                        }
+                    </td>
+                    <td>
+                        @if (editProduct?.Id == p.Id)
+                        {
+                            <input @bind="editProduct.Location"/>
+                        }
+                        else
+                        {
+                            @p.Location
+                        }
+                    </td>
+                    <td>
+                        @if (editProduct?.Id == p.Id)
+                        {
+                            <input type="number" @bind="editProduct.Quantity" />
+                        }
+                        else
+                        {
+                            @p.Quantity
+                        }
+                    </td>
+                    <td>
+                        @if (editProduct?.Id == p.Id)
+                        {
+                            <button class="btn-success btn-sm" @onclick="() => SaveEdit(p.Id)">Zapisz</button>
+                            <button class="btn-secondary btn-sm" @onclick="() => CanceEdit()">Anuluj</button>
+                        }
+                        else
+                        {
+                            <button class="btn btn-primary btn-sm" @onclick="() => StartEdit(p)">Edytuj</button>
+                            <button class="btn btn-danger btn-sm" @onclick="() => DeleteProduct(p.Id)">Usuń</button>
+                        }
+                    </td>
                 </tr>
             }
         </tbody>
@@ -46,7 +85,7 @@ else
 
 @code {
     Product newProduct = new();
-
+    Product? editProduct = null;
 
     void AddProduct()
     {
@@ -56,4 +95,33 @@ else
 
     List<Product> products => ProductService.GetProducts();
 
+    void DeleteProduct(int id)
+    {
+        ProductService.DeleteProduct(id);
+    }
+
+    void StartEdit(Product p)
+    {
+        editProduct = new Product
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Location = p.Location,
+                Quantity = p.Quantity
+            };
+    }
+
+    void SaveEdit(int p)
+    {
+        if(editProduct != null)
+        {
+            ProductService.UpdateProduct(editProduct);
+            editProduct = null;
+        }
+    }
+
+    void CanceEdit()
+    {
+        editProduct = null;
+    }
 }
