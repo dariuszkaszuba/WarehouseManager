@@ -8,6 +8,14 @@
 
 <input placeholder="Szukaj po nazwie..." @bind="searchTerm"/>
 
+<select @bind="selectedLocation">
+    <option value ="">Wszystkie lokalizacje</option>
+    @foreach (var loc in Locations())
+    {
+        <option value="@loc">@loc</option>
+    }
+</select>
+
 @if (FilteredProducts().Any() == false)
 {
     <p><i>Brak produktów w magazynie</i></p>
@@ -91,14 +99,31 @@ else
     Product? editProduct = null;
 
     string searchTerm = string.Empty;
+    string selectedLocation = string.Empty;
 
     List<Product> products => ProductService.GetProducts();
 
     IEnumerable<Product> FilteredProducts()
     {
-        if (string.IsNullOrWhiteSpace(searchTerm))
-            return products;
-        return products.Where(p => p.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true);
+        var q = products.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+            q = q.Where(p => p.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true);
+
+        if (!string.IsNullOrWhiteSpace(selectedLocation))
+            q = q.Where(p => string.Equals(p.Location, selectedLocation, StringComparison.OrdinalIgnoreCase));
+
+        return q;
+
+    }
+
+    IEnumerable<string> Locations()
+    {
+        return products
+            .Select(p => p.Location ?? string.Empty)
+            .Where(l => !string.IsNullOrWhiteSpace(l))
+            .Distinct()
+            .OrderBy(l => l);
     }
 
     void AddProduct()
