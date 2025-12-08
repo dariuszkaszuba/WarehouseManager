@@ -5,7 +5,10 @@
 
 <h3>Lista produktów</h3>
 
-@if (products.Count == 0)
+
+<input placeholder="Szukaj po nazwie..." @bind="searchTerm"/>
+
+@if (FilteredProducts().Any() == false)
 {
     <p><i>Brak produktów w magazynie</i></p>
 }
@@ -21,7 +24,7 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var p in products)
+            @foreach (var p in FilteredProducts())
             {
                 <tr>
                     <td>@p.Id</td>
@@ -87,13 +90,23 @@ else
     Product newProduct = new();
     Product? editProduct = null;
 
+    string searchTerm = string.Empty;
+
+    List<Product> products => ProductService.GetProducts();
+
+    IEnumerable<Product> FilteredProducts()
+    {
+        if (string.IsNullOrWhiteSpace(searchTerm))
+            return products;
+        return products.Where(p => p.Name?.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) == true);
+    }
+
     void AddProduct()
     {
         ProductService.AddProduct(newProduct);
         newProduct = new Product();
     }
 
-    List<Product> products => ProductService.GetProducts();
 
     void DeleteProduct(int id)
     {
