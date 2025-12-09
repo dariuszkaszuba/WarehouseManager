@@ -79,7 +79,7 @@ else
                         @if (editProduct?.Id == p.Id)
                         {
                             <button class="btn-success btn-sm" @onclick="() => SaveEdit(p.Id)">Zapisz</button>
-                            <button class="btn-secondary btn-sm" @onclick="() => CanceEdit()">Anuluj</button>
+                            <button class="btn-secondary btn-sm" @onclick="() => CancelEdit()">Anuluj</button>
                         }
                         else
                         {
@@ -110,10 +110,17 @@ else
     string searchTerm = string.Empty;
     string selectedLocation = string.Empty;
 
-    List<Product> products => ProductService.GetProducts();
+    List<Product> products = new();
 
     string sortBy = "Id";
     bool sortDescending = false;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        await ProductService.LoadAsync();
+        products = ProductService.GetProducts();
+    }
 
     IEnumerable<Product> FilteredProducts()
     {
@@ -151,16 +158,18 @@ else
         sortDescending = !sortDescending;
     }
 
-    void AddProduct()
+    private async Task AddProduct()
     {
-        ProductService.AddProduct(newProduct);
+        await ProductService.AddProduct(newProduct);
         newProduct = new Product();
+        products = ProductService.GetProducts();
     }
 
 
-    void DeleteProduct(int id)
+    private async Task DeleteProduct(int id)
     {
-        ProductService.DeleteProduct(id);
+        await ProductService.DeleteProduct(id);
+        products = ProductService.GetProducts();
     }
 
     void StartEdit(Product p)
@@ -174,16 +183,17 @@ else
             };
     }
 
-    void SaveEdit(int p)
+    private async Task SaveEdit(int p)
     {
         if(editProduct != null)
         {
-            ProductService.UpdateProduct(editProduct);
+            await ProductService.UpdateProduct(editProduct);
+            products = ProductService.GetProducts();
             editProduct = null;
         }
     }
 
-    void CanceEdit()
+    void CancelEdit()
     {
         editProduct = null;
     }
