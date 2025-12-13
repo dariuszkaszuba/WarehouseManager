@@ -1,4 +1,7 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@inject WarehouseManager.Client.AuthService AuthService
+@inject NavigationManager Navigation
+
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">WarehouseManager</a>
         <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
@@ -32,6 +35,10 @@
     </nav>
 </div>
 
+<button class="btn btn-danger mt-3" @onclick="Logout">
+    Wyloguj
+</button>
+
 @code {
     private bool collapseNavMenu = true;
 
@@ -40,5 +47,11 @@
     private void ToggleNavMenu()
     {
         collapseNavMenu = !collapseNavMenu;
+    }
+
+    async Task Logout()
+    {
+        await AuthService.Logout();
+        Navigation.NavigateTo("/login", true);
     }
 }

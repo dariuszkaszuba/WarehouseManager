@@ -1,10 +1,20 @@
-﻿@page "/products"
-@using WarehouseManager.Shared
+﻿@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization 
+@page "/products"
+@using WarehouseManager.Client
 @using WarehouseManager.Server.Services
+@using WarehouseManager.Shared
 @inject ProductService ProductService
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
 
+@if (loading)
+{
+    <p>Ładowanie...</p>
+}
+else
+{
 <h3>Lista produktów</h3>
-
 
 <input placeholder="Szukaj po nazwie..." @bind="searchTerm"/>
 
@@ -103,6 +113,8 @@ else
     Dodaj
 </button>
 
+}
+
 @code {
     Product newProduct = new();
     Product? editProduct = null;
@@ -115,11 +127,13 @@ else
     string sortBy = "Id";
     bool sortDescending = false;
 
+    private bool loading = true;
 
     protected override async Task OnInitializedAsync()
-    {
+     {
         await ProductService.LoadAsync();
         products = ProductService.GetProducts();
+        loading = false;
     }
 
     IEnumerable<Product> FilteredProducts()
