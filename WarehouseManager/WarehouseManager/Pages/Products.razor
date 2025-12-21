@@ -7,6 +7,7 @@
 @inject ProductService ProductService
 @inject AuthService AuthService
 @inject NavigationManager NavigationManager
+@using Microsoft.AspNetCore.Components.Authorization
 
 @if (loading)
 {
@@ -14,6 +15,14 @@
 }
 else
 {
+
+    <AuthorizeView>
+        <Authorized Context="auth">
+            Zalogowany jako:
+            <b>@auth.User.FindFirst("role")?.Value</b>
+        </Authorized>
+    </AuthorizeView>
+
 <h3>Lista produktów</h3>
 
 <input placeholder="Szukaj po nazwie..." @bind="searchTerm"/>
@@ -48,6 +57,7 @@ else
                 <th>Nazwa</th>
                 <th>Lokalizacja</th>
                 <th>Ilość</th>
+                <th></th> @* kolumna akcji *@
             </tr>
         </thead>
         <tbody>
@@ -86,15 +96,20 @@ else
                         }
                     </td>
                     <td>
-                        @if (editProduct?.Id == p.Id)
+                        @if (editProduct?.Id == p.Id //&& AuthService.Role == "Admin"
+                        )
                         {
-                            <button class="btn-success btn-sm" @onclick="() => SaveEdit(p.Id)">Zapisz</button>
-                            <button class="btn-secondary btn-sm" @onclick="() => CancelEdit()">Anuluj</button>
+                            <AuthorizeView Roles="Admin">
+                                <button class="btn-success btn-sm" @onclick="() => SaveEdit(p.Id)">Zapisz</button>
+                                <button class="btn-secondary btn-sm" @onclick="() => CancelEdit()">Anuluj</button>
+                            </AuthorizeView>
                         }
-                        else
+                        else //if(AuthService.Role == "Admin")
                         {
-                            <button class="btn btn-primary btn-sm" @onclick="() => StartEdit(p)">Edytuj</button>
-                            <button class="btn btn-danger btn-sm" @onclick="() => DeleteProduct(p.Id)">Usuń</button>
+                            <AuthorizeView Roles="Admin">
+                                <button class="btn btn-primary btn-sm" @onclick="() => StartEdit(p)">Edytuj</button>
+                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteProduct(p.Id)">Usuń</button>
+                            </AuthorizeView>
                         }
                     </td>
                 </tr>
@@ -103,16 +118,20 @@ else
     </table>
 }
 
-<h4>Dodaj nowy produkt</h4>
+//@if (@* AuthService.Role == "Admin")
+   // { *@
+    <AuthorizeView Roles="Admin">  
+    <h4>Dodaj nowy produkt</h4>
 
-<input placeholder="Nazwa" @bind="newProduct.Name" />
-<input placeholder="Lokalizacja" @bind="newProduct.Location" />
-<input type = number placeholder="Ilość" @bind="newProduct.Quantity" />
-
-<button class="btn btn-primary" @onclick="AddProduct">
-    Dodaj
-</button>
-
+    <input placeholder="Nazwa" @bind="newProduct.Name" />
+    <input placeholder="Lokalizacja" @bind="newProduct.Location" />
+    <input type = number placeholder="Ilość" @bind="newProduct.Quantity" />
+    
+    <button class="btn btn-primary" @onclick="AddProduct">
+        Dodaj
+    </button>
+    </AuthorizeView>
+    //}
 }
 
 @code {
@@ -130,7 +149,12 @@ else
     private bool loading = true;
 
     protected override async Task OnInitializedAsync()
-     {
+    {
+        loading = true;
+
+        await AuthService.LoadLoginStateAsync();
+        StateHasChanged();
+
         await ProductService.LoadAsync();
         products = ProductService.GetProducts();
         loading = false;
@@ -174,6 +198,11 @@ else
 
     private async Task AddProduct()
     {
+        if (AuthService.Role != "Admin")
+        {
+            return;
+        }
+
         await ProductService.AddProduct(newProduct);
         newProduct = new Product();
         products = ProductService.GetProducts();
@@ -182,12 +211,22 @@ else
 
     private async Task DeleteProduct(int id)
     {
+        if (AuthService.Role != "Admin")
+        {
+            return;
+        }
+
         await ProductService.DeleteProduct(id);
         products = ProductService.GetProducts();
     }
 
     void StartEdit(Product p)
     {
+        if (AuthService.Role != "Admin")
+        {
+            return;
+        }
+
         editProduct = new Product
             {
                 Id = p.Id,
@@ -199,6 +238,9 @@ else
 
     private async Task SaveEdit(int p)
     {
+        if (AuthService.Role != "Admin")
+            return;
+
         if(editProduct != null)
         {
             await ProductService.UpdateProduct(editProduct);
