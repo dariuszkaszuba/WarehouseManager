@@ -1,0 +1,40 @@
+﻿@page "/login"
+@using Server.Services
+@using WarehouseManager.Client
+ 
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+
+<h3>Logowanie</h3>
+
+<input placeholder="Nazwa użytkownika" @bind="username" />
+<input placeholder="Hasło" type="password" @bind="password" />
+
+<button @onclick="HandleLogin">Zaloguj</button>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <p style="color:red">@errorMessage</p>
+}
+
+@code {
+
+    private string username;
+    private string password;
+    private string errorMessage;
+
+
+    private async Task HandleLogin()
+    {
+        bool succes = await AuthService.Login(username, password);
+        if(succes)
+        {
+            Navigation.NavigateTo("/products");
+        }
+        else
+        {
+            errorMessage = "Nieprawidłowy login lub hasło";
+        }
+    }
+}
